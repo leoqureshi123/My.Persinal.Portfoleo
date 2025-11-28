@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Abid - Front-End Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        
+        /* Enhanced black video background with more dramatic effects */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background: #000000;
+        }
+        
+        /* Ensure content appears above canvas */
+        section, nav, footer {
+            position: relative;
+            z-index: 1;
+        }
+        
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Fade in animations */
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-left.visible,
+        .fade-in-right.visible,
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+        
+        /* Stagger animation delays */
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        
+        
+        /* Card hover effect */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Navigation */
+        nav {
+            backdrop-filter: blur(10px);
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        /* Skill badge */
+        .skill-badge {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background-color: #3b82f6;
+            transform: scale(1.05);
+        }
+        
+        /* Timeline line */
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%);
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <!-- Enhanced animated canvas background with pure black and dramatic effects -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold gradient-text">ABDULLAH</a>
+            <div class="hidden md:flex gap-8">
+                <a href="#about" class="hover:text-blue-400 transition-colors">About</a>
+                <a href="#experience" class="hover:text-blue-400 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-blue-400 transition-colors">Projects</a>
+                <a href="#skills" class="hover:text-blue-400 transition-colors">Skills</a>
+                <a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-40 hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8 text-2xl">
+            <a href="#about" class="mobile-menu-link hover:text-blue-400 transition-colors">About</a>
+            <a href="#experience" class="mobile-menu-link hover:text-blue-400 transition-colors">Experience</a>
+            <a href="#projects" class="mobile-menu-link hover:text-blue-400 transition-colors">Projects</a>
+            <a href="#skills" class="mobile-menu-link hover:text-blue-400 transition-colors">Skills</a>
+            <a href="#contact" class="mobile-menu-link hover:text-blue-400 transition-colors">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="fade-in-up stagger-1">
+                <p class="text-gray-400 text-sm md:text-base mb-4 tracking-widest uppercase">Front-End Developer</p>
+            </div>
+            <div class="fade-in-up stagger-2">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
+                    ABDULLAH<br>
+                    ABID
+                </h1>
+            </div>
+            <div class="fade-in-up stagger-3">
+                <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    Passionate Web Designer crafting responsive, user-centric websites and applications with modern technologies
+                </p>
+            </div>
+            <div class="fade-in-up stagger-4 flex gap-4 justify-center flex-wrap">
+                <a href="#contact" class="px-8 py-3 bg-gray-700 hover:bg-gray-600 rounded-full transition-colors font-medium">
+                    Get In Touch
+                </a>
+                <a href="#projects" class="px-8 py-3 border border-gray-700 hover:border-gray-500 rounded-full transition-colors font-medium">
+                    View Projects
+                </a>
+            </div>
+            <div class="fade-in-up stagger-5 mt-12 flex gap-6 justify-center">
+                <a href="mailto:abdullah.dev.web24@gmail.com" class="text-gray-400 hover:text-gray-300 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-gray-300 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-gray-300 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in-left mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">About Me</h2>
+                <div class="w-20 h-1 bg-blue-500"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in-left">
+                    <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                        Creative and results-driven Front-End Developer with a strong foundation in modern web technologies including HTML, CSS, JavaScript, React.js, and Tailwind CSS.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                        Skilled in developing responsive, user-centric websites and applications. Experienced with WordPress customization, PHP basics, and project coordination.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        Passionate about writing clean, efficient code and continuously learning new technologies to deliver innovative solutions.
+                    </p>
+                </div>
+                
+                <div class="fade-in-right space-y-6">
+                    <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-semibold mb-2 text-blue-400">Location</h3>
+                        <p class="text-gray-300">Rawalpindi, Pakistan</p>
+                    </div>
+                    <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-semibold mb-2 text-blue-400">Education</h3>
+                        <p class="text-gray-300">BS Computer Science</p>
+                        <p class="text-sm text-gray-400">PMAS Arid Agriculture University (2021-2025)</p>
+                    </div>
+                    <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-semibold mb-2 text-blue-400">Languages</h3>
+                        <p class="text-gray-300">English - Proficient | Urdu - Native</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-6 bg-gray-900/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in-right mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Experience</h2>
+                <div class="w-20 h-1 bg-blue-500"></div>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Experience Item 1 -->
+                <div class="fade-in-left relative pl-8 md:pl-12 border-l-2 border-blue-500">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-blue-500 rounded-full -translate-x-[9px]"></div>
+                    <div class="bg-gray-900/50 p-6 md:p-8 rounded-lg border border-gray-800 card-hover">
+                        <div class="flex flex-wrap justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-400 mb-2">Front-End Developer</h3>
+                                <p class="text-lg text-gray-300">I Gate Technology</p>
+                            </div>
+                            <span class="text-sm text-gray-400 bg-gray-800 px-4 py-2 rounded-full">Jul 2025 – Oct 2025</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Built dynamic and responsive web interfaces using React.js, TypeScript, and Tailwind CSS
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Developed reusable UI components and managed state using React Hooks
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Optimized performance and improved front-end architecture for scalability
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="fade-in-right relative pl-8 md:pl-12 border-l-2 border-blue-500">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-blue-500 rounded-full -translate-x-[9px]"></div>
+                    <div class="bg-gray-900/50 p-6 md:p-8 rounded-lg border border-gray-800 card-hover">
+                        <div class="flex flex-wrap justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-400 mb-2">Project Manager</h3>
+                                <p class="text-lg text-gray-300">RaviNovus Tech (Remote)</p>
+                            </div>
+                            <span class="text-sm text-gray-400 bg-gray-800 px-4 py-2 rounded-full">Mar 2024 – Oct 2024</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Managed multiple web development projects, overseeing planning and delivery
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Coordinated with cross-functional teams to ensure timely execution
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Enhanced leadership and communication skills through technical problem-solving
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="fade-in-left relative pl-8 md:pl-12 border-l-2 border-blue-500">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-blue-500 rounded-full -translate-x-[9px]"></div>
+                    <div class="bg-gray-900/50 p-6 md:p-8 rounded-lg border border-gray-800 card-hover">
+                        <div class="flex flex-wrap justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-400 mb-2">PHP Developer Intern</h3>
+                                <p class="text-lg text-gray-300">Virtelligence</p>
+                            </div>
+                            <span class="text-sm text-gray-400 bg-gray-800 px-4 py-2 rounded-full">Oct 2023 – Dec 2023</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Learned and implemented PHP fundamentals including form handling and CRUD operations
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Integrated PHP with MySQL databases via phpMyAdmin for dynamic data handling
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Developed basic database-driven web applications
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience Item 4 -->
+                <div class="fade-in-right relative pl-8 md:pl-12 border-l-2 border-blue-500">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-blue-500 rounded-full -translate-x-[9px]"></div>
+                    <div class="bg-gray-900/50 p-6 md:p-8 rounded-lg border border-gray-800 card-hover">
+                        <div class="flex flex-wrap justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-400 mb-2">Front-End Intern</h3>
+                                <p class="text-lg text-gray-300">Nashriyaat</p>
+                            </div>
+                            <span class="text-sm text-gray-400 bg-gray-800 px-4 py-2 rounded-full">Jul 2021 – Aug 2021</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Designed responsive web pages using HTML5 and CSS3 with Flexbox and Grid
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Added interactivity through JavaScript DOM manipulation and event handling
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">▹</span>
+                                Improved cross-browser compatibility and responsive design skills
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in-left mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Featured Projects</h2>
+                <div class="w-20 h-1 bg-blue-500"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <a href="https://hexa-whale-pdh8.vercel.app/" target="_blank" class="block fade-in-left bg-gray-900/50 rounded-lg border border-gray-800 overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="HEXA.png" alt="Hexa Whale Project" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-blue-400">Hexa Whale</h3>
+                        <p class="text-gray-300 mb-4 leading-relaxed">
+                            Replica of Triple Whale analytics interface featuring responsive UI and optimized performance using React, TypeScript, and Tailwind CSS.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">TypeScript</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <div class="fade-in-right bg-gray-900/50 rounded-lg border border-gray-800 overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Service.png" alt="Service Provider Website" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-blue-400">Service Provider Website</h3>
+                        <p class="text-gray-300 mb-4 leading-relaxed">
+                            Developed a responsive platform with integrated forms and data management using PHP and Tailwind CSS for seamless user experience.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">PHP</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">MySQL</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <a href="http://127.0.0.1:5500/index.html" target="_blank" class="block fade-in-left bg-gray-900/50 rounded-lg border border-gray-800 overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="PORTFOLEO.png" alt="Personal Portfolio" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-blue-400">Personal Portfolio</h3>
+                        <p class="text-gray-300 mb-4 leading-relaxed">
+                            Built and deployed portfolio showcasing skills and projects using React.js and Tailwind CSS, hosted on Vercel for optimal performance.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">Html/CSS</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">Tailwind CSS</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">JavaScript</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 4 -->
+                <a href="https://ravinovustech.netlify.app/" target="_blank" class="block fade-in-right bg-gray-900/50 rounded-lg border border-gray-800 overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="RAVI.png" alt="Business Website" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-blue-400">Business Website</h3>
+                        <p class="text-gray-300 mb-4 leading-relaxed">
+                            Created an engaging, animated, and mobile-friendly business site using HTML, CSS, and JavaScript with smooth interactions.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">ReactJs</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">TailWind CSS</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">TypeScript</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 bg-gray-900/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in-right mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Technical Skills</h2>
+                <div class="w-20 h-1 bg-blue-500"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Frontend Skills -->
+                <div class="fade-in-left stagger-1">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-400">Frontend</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">HTML5</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">CSS3</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">JavaScript</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">TypeScript</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">React.js</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Backend Skills -->
+                <div class="fade-in-left stagger-2">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-400">Backend</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">PHP</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Tools & CMS -->
+                <div class="fade-in-left stagger-3">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-400">Tools & CMS</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">WordPress</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">GitHub</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">VS Code</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">Figma</span>
+                        <span class="skill-badge px-4 py-2 bg-gray-800 rounded-full text-sm cursor-pointer">Chrome DevTools</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="mt-16 fade-in-up">
+                <h3 class="text-2xl font-bold mb-6 text-blue-400">Certifications</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                        <p class="text-lg text-gray-300">English Access Micro Scholarship Program</p>
+                        <p class="text-sm text-gray-400 mt-2">U.S.-sponsored 2-Year Program</p>
+                    </div>
+                    <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                        <p class="text-lg text-gray-300">SoloLearn Certifications</p>
+                        <p class="text-sm text-gray-400 mt-2">HTML, CSS, JavaScript</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="fade-in-up stagger-1">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's Work Together</h2>
+                <div class="w-20 h-1 bg-blue-500 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="fade-in-up stagger-2">
+                <p class="text-xl text-gray-300 mb-12 leading-relaxed">
+                    I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
+                </p>
+            </div>
+            
+            <div class="fade-in-up stagger-3 grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                    <svg class="w-8 h-8 text-blue-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    <h3 class="font-semibold mb-2">Email</h3>
+                    <a href="mailto:abdullah.dev.web24@gmail.com" class="text-gray-400 hover:text-blue-400 transition-colors text-sm break-all">
+                        abdullah.dev.web24@gmail.com
+                    </a>
+                </div>
+                
+                <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                    <svg class="w-8 h-8 text-blue-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    <h3 class="font-semibold mb-2">Phone</h3>
+                    <a href="tel:+923330754388" class="text-gray-400 hover:text-blue-400 transition-colors">
+                        0333-0754388
+                    </a>
+                </div>
+                
+                <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                    <svg class="w-8 h-8 text-blue-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <h3 class="font-semibold mb-2">Location</h3>
+                    <p class="text-gray-400">Rawalpindi, Pakistan</p>
+                </div>
+            </div>
+            
+            <div class="fade-in-up stagger-4">
+                <a href="mailto:abdullah.dev.web24@gmail.com" class="inline-block px-8 py-4 bg-blue-500 hover:bg-blue-600 rounded-full transition-colors font-medium text-lg">
+                    Send Me an Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">
+                © 2025 Abdullah Abid. Built with passion and dedication.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas size
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Particle class with enhanced visuals
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 4 + 1;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                this.opacity = Math.random() * 0.8 + 0.2;
+                this.color = this.getRandomColor();
+            }
+            
+            getRandomColor() {
+                const colors = [
+                    'rgba(96, 165, 250, ',  // Blue
+                    'rgba(59, 130, 246, ',  // Darker blue
+                    'rgba(147, 197, 253, ', // Light blue
+                    'rgba(30, 64, 175, '    // Deep blue
+                ];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                // Wrap around screen
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            
+            draw() {
+                ctx.fillStyle = this.color + this.opacity + ')';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Add glow effect
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color + '0.8)';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+        
+        // Geometric shape class for video-like effect
+        class GeometricShape {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 60 + 20;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+                this.opacity = Math.random() * 0.3 + 0.1;
+                this.type = Math.floor(Math.random() * 3); // 0: square, 1: triangle, 2: circle
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+                
+                if (this.x > canvas.width + 100) this.x = -100;
+                if (this.x < -100) this.x = canvas.width + 100;
+                if (this.y > canvas.height + 100) this.y = -100;
+                if (this.y < -100) this.y = canvas.height + 100;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.strokeStyle = `rgba(96, 165, 250, ${this.opacity})`;
+                ctx.lineWidth = 2;
+                
+                if (this.type === 0) {
+                    // Square
+                    ctx.strokeRect(-this.size/2, -this.size/2, this.size, this.size);
+                } else if (this.type === 1) {
+                    // Triangle
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size/2);
+                    ctx.lineTo(this.size/2, this.size/2);
+                    ctx.lineTo(-this.size/2, this.size/2);
+                    ctx.closePath();
+                    ctx.stroke();
+                } else {
+                    // Circle
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size/2, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                
+                ctx.restore();
+            }
+        }
+        
+        // Create particles and shapes
+        const particlesArray = [];
+        const shapesArray = [];
+        const numberOfParticles = 150;
+        const numberOfShapes = 15;
+        
+        for (let i = 0; i < numberOfParticles; i++) {
+            particlesArray.push(new Particle());
+        }
+        
+        for (let i = 0; i < numberOfShapes; i++) {
+            shapesArray.push(new GeometricShape());
+        }
+        
+        // Mouse interaction
+        let mouse = {
+            x: null,
+            y: null,
+            radius: 150
+        };
+        
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+        
+        // Connect particles with enhanced lines
+        function connectParticles() {
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    const dx = particlesArray[a].x - particlesArray[b].x;
+                    const dy = particlesArray[a].y - particlesArray[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 150) {
+                        const opacity = 0.4 - distance / 375;
+                        ctx.strokeStyle = `rgba(96, 165, 250, ${opacity})`;
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        
+        // Handle particles with mouse interaction
+        function handleParticles() {
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+                
+                // Mouse interaction
+                if (mouse.x != null && mouse.y != null) {
+                    const dx = particlesArray[i].x - mouse.x;
+                    const dy = particlesArray[i].y - mouse.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < mouse.radius) {
+                        if (particlesArray[i].size < 10) {
+                            particlesArray[i].size += 0.5;
+                        }
+                        particlesArray[i].opacity = Math.min(1, particlesArray[i].opacity + 0.02);
+                    } else {
+                        if (particlesArray[i].size > 2) {
+                            particlesArray[i].size -= 0.1;
+                        }
+                        if (particlesArray[i].opacity > 0.3) {
+                            particlesArray[i].opacity -= 0.01;
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Handle geometric shapes
+        function handleShapes() {
+            for (let i = 0; i < shapesArray.length; i++) {
+                shapesArray[i].update();
+                shapesArray[i].draw();
+            }
+        }
+        
+        // Draw grid lines for tech effect
+        let gridOffset = 0;
+        function drawGrid() {
+            gridOffset += 0.5;
+            ctx.strokeStyle = 'rgba(96, 165, 250, 0.05)';
+            ctx.lineWidth = 1;
+            
+            // Vertical lines
+            for (let x = (gridOffset % 100); x < canvas.width; x += 100) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            
+            // Horizontal lines
+            for (let y = (gridOffset % 100); y < canvas.height; y += 100) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+        
+        // Animation loop
+        function animate() {
+            // Pure black background
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw grid
+            drawGrid();
+            
+            // Draw geometric shapes
+            handleShapes();
+            
+            // Draw particles and connections
+            handleParticles();
+            connectParticles();
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in-left, .fade-in-right, .fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax-bg');
+            
+            parallaxElements.forEach(el => {
+                const speed = el.dataset.speed || 0.5;
+                const yPos = -(scrolled * speed);
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add active state to navigation on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`nav a[href="#${sectionId}"]`);
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLink?.classList.add('text-blue-400');
+                } else {
+                    navLink?.classList.remove('text-blue-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
